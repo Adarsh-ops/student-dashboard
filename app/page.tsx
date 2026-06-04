@@ -24,7 +24,6 @@ export default function Home() {
       <main className="flex-1 overflow-y-auto" role="main">
         <div className="p-4 md:p-6 pb-24 md:pb-6">
           <Suspense fallback={<SkeletonGrid />}>
-            {/* @ts-expect-error , async Server Component, valid in Next.js 14 */}
             <CourseDashboard />
           </Suspense>
         </div>
