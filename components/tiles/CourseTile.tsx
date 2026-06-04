@@ -7,9 +7,9 @@ import type { LucideProps } from 'lucide-react'
 import type { Course } from '@/lib/types'
 
 /* ── Dynamic icon from Supabase icon_name field ── */
-function DynamicIcon({ name, ...props }: { name: string } & LucideProps) {
-  const Icon = (LucideIcons as Record<string, React.ComponentType<LucideProps>>)[name]
-  if (!Icon || typeof Icon !== 'function') {
+function DynamicIcon ({ name , ... props } : { name : string } & LucideProps ) {
+  const Icon = (LucideIcons as any)[name]
+  if ( ! Icon || typeof Icon !== 'function' ) {
     return <LucideIcons.BookOpen {...props} />
   }
   return <Icon {...props} />
